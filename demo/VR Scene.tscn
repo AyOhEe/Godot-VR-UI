@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bqcabls2xrdk0"]
+[gd_scene format=3 uid="uid://bqcabls2xrdk0"]
 
 [ext_resource type="PackedScene" uid="uid://dod2lkyk6cwv8" path="res://addons/Godot-VR-UI/scenes/UICameraRig.tscn" id="1_3jlji"]
 [ext_resource type="PackedScene" uid="uid://b8s0hc8tiheat" path="res://addons/Godot-VR-UI/demo/UI Scene.tscn" id="1_c663d"]
@@ -28,49 +28,46 @@ size = Vector2(5, 5)
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4e5lc"]
 data = PackedVector3Array(2.5, 0, 2.5, -2.5, 0, 2.5, 2.5, 0, -2.5, -2.5, 0, 2.5, -2.5, 0, -2.5, 2.5, 0, -2.5)
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=1147357340]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=831835806]
 environment = SubResource("Environment_xolhr")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1305128544]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
 shadow_enabled = true
 
-[node name="UICameraRig" parent="." instance=ExtResource("1_3jlji")]
+[node name="UICameraRig" parent="." unique_id=1118733828 instance=ExtResource("1_3jlji")]
 
-[node name="UIPointer" parent="UICameraRig/LeftAim" index="0"]
+[node name="UIPointer" parent="UICameraRig/LeftAim" parent_id_path=PackedInt32Array(1118733828, 1492225564) index="0"]
 UseReticle = true
 Reticle = ExtResource("4_2f7mw")
 
-[node name="UIPointer" parent="UICameraRig/RightAim" index="0"]
+[node name="UIPointer" parent="UICameraRig/RightAim" parent_id_path=PackedInt32Array(1118733828, 1547984087) index="0"]
 UseReticle = true
 Reticle = ExtResource("4_2f7mw")
 
-[node name="Floor" type="MeshInstance3D" parent="."]
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=736662939]
 mesh = SubResource("PlaneMesh_ggylk")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=586101492]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1265290168]
 shape = SubResource("ConcavePolygonShape3D_4e5lc")
 
-[node name="ui_panel1" parent="." instance=ExtResource("3_56702")]
+[node name="ui_panel1" parent="." unique_id=314657986 instance=ExtResource("3_56702")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13835, -1.278)
-skeleton = NodePath("")
 UIScene = ExtResource("1_c663d")
 PanelSize = Vector2(1, 2)
 ResolutionScale = 512
 
-[node name="ui_panel2" parent="." instance=ExtResource("3_56702")]
+[node name="ui_panel2" parent="." unique_id=1731058419 instance=ExtResource("3_56702")]
 transform = Transform3D(0.832176, 0, 0.554511, 0, 1, 0, -0.554511, 0, 0.832176, -1.05796, 1.18321, -0.947737)
-skeleton = NodePath("")
 UIScene = ExtResource("1_c663d")
 ResolutionScale = 512
 
-[node name="ui_panel3" parent="." instance=ExtResource("3_56702")]
+[node name="ui_panel3" parent="." unique_id=678304436 instance=ExtResource("3_56702")]
 transform = Transform3D(0.831954, 0, -0.554844, 0, 1, 0, 0.554844, 0, 0.831954, 1.058, 1.18357, -0.948)
-skeleton = NodePath("")
 UIScene = ExtResource("1_c663d")
 ResolutionScale = 512
 
